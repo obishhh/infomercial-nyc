@@ -1,10 +1,11 @@
-/* The front page and the launch posters. The app's colours and its three
+/* The front page, the launch posters and the release notes. The app's colours and its three
    faces: League Gothic for the station, VT323 for the set, Hanken Grotesk
    for everything people read. */
 
 @font-face { font-family: "Hanken Grotesk"; font-weight: 400; src: url("fonts/HankenGrotesk-Regular.ttf") format("truetype"); font-display: swap; }
 @font-face { font-family: "Hanken Grotesk"; font-weight: 500; src: url("fonts/HankenGrotesk-Medium.ttf") format("truetype"); font-display: swap; }
 @font-face { font-family: "Hanken Grotesk"; font-weight: 700; src: url("fonts/HankenGrotesk-Bold.ttf") format("truetype"); font-display: swap; }
+@font-face { font-family: "VT323"; src: url("fonts/VT323-Regular.ttf") format("truetype"); font-display: swap; }
 @font-face { font-family: "League Gothic"; src: url("fonts/LeagueGothic.ttf") format("truetype"); font-display: swap; }
 
 :root {
@@ -171,3 +172,43 @@ body.posters { overflow-x: clip; max-width: 1200px; margin: 0 auto; padding: max
 .b9 { transform: rotate(1.1deg); }
 .b9 .tape.l { width: 24.7cqw; left: -7.4cqw; top: -2.1cqw; --lean: -36deg; }
 .b9 .tape.r { width: 23.1cqw; right: -6.9cqw; top: -2.1cqw; --lean: 35deg; }
+
+
+/* The release notes: the title as the posters have it, then a build a
+   line, its number in the station's face and the day it went out. The
+   newest stands open; the rest fold to their line, a caret after the
+   words, and what is in one hangs from a rule stood on end. */
+body.notes { max-width: 660px; margin: 0 auto; padding: max(44px, env(safe-area-inset-top)) 20px 40px; line-height: 1.55; }
+@media (max-width: 731px) { body.notes { padding-left: 40px; } }
+@media (max-width: 460px) { body.notes { padding-left: 36px; } }
+
+.build + .build { border-top: 1px solid rgba(27, 51, 214, .15); }
+.build summary { display: block; list-style: none; cursor: pointer; padding: 18px 0 14px; -webkit-tap-highlight-color: transparent; }
+.build summary::-webkit-details-marker { display: none; }
+.build summary:focus-visible { outline-offset: 0; }
+.build h2 { display: flex; align-items: baseline; gap: 12px; margin: 0;
+            font: 400 40px/1 "League Gothic", Impact, sans-serif; color: var(--blue); }
+.build .when { font: 400 15px/1 var(--text); color: var(--soft); }
+/* The caret: down while folded, up while open. */
+.build h2::after { content: ""; flex: none; align-self: center; width: 8px; height: 8px; margin: -4px 0 0 2px;
+                   border: solid var(--blue); border-width: 0 2.2px 2.2px 0; transform: rotate(45deg); }
+.build[open] h2::after { margin-top: 4px; transform: rotate(-135deg); }
+.build summary:active { background: var(--blue); }
+.build summary:active h2, .build summary:active .when { color: #fff; }
+.build summary:active h2::after { border-color: #fff; }
+
+.items { margin: 2px 0 28px; padding-left: 18px; border-left: 2px solid var(--blue); }
+.items > p { margin: 0; }
+
+/* A kind of change: its name on a block of colour, in the set's
+   lettering, and its squares down the list the same colour. */
+.new { --stock: #3DBE7B; } .tidier { --stock: #79C3F2; }
+.faster { --stock: #FF8A3D; } .fixed { --stock: #F06CB0; }
+.notes h3 { margin: 22px 0 0; font: 400 19px/1 "VT323", ui-monospace, monospace; letter-spacing: .04em; text-transform: uppercase; }
+.items > section:first-child h3 { margin-top: 0; }
+.notes h3 .tag { display: inline-block; padding: 3px 8px 2px; background: var(--stock); color: var(--ink); }
+.notes ul { list-style: square; padding-left: 20px; margin: 8px 0 0; }
+.notes li { margin: 6px 0; }
+.notes li::marker { color: var(--stock, var(--blue)); }
+
+.notes .links { margin-top: 56px; }

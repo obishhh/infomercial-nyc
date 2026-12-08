@@ -42,13 +42,15 @@ margin left of each title, back to the front page, and the address to write
 to, which here is desk@infomercial.nyc.
 
 `release-notes/` is what has changed in the app, build by build, at
-`infomercial.nyc/release-notes`, linked from the foot of the front page. It is
-set like Support, Terms and Privacy, with a block of colour naming each kind
-of change. Every build is on it, newest first, with the day it went out.
-The next one goes over the newest before it ships, under its number alone, and
-its notes are the App Store's What's New. Only what has been merged goes on it,
-a line each in plain words: nothing still being worked on, and nothing about
-how it was built. Support, Terms and Privacy link to it in their small print.
+`infomercial.nyc/release-notes`, linked from the foot of the front page. It
+shares `site.css` with the front page and the posters: the title in League
+Gothic, each build's number the same, the day it went out beside it, and a
+block of colour in the set's lettering naming each kind of change. Every
+build is on it, newest first. The newest stands open and the rest fold to
+their line. The next one goes over the newest before it ships, open, and
+the one under it loses its open; its notes are the App Store's What's New.
+Only what has been merged goes on it, a line each in plain words: nothing
+still being worked on, and nothing about how it was built. Support, Terms and Privacy link to it in their small print.
 
 There is no box for asking for something any more. Ideas go to
 desk@infomercial.nyc, as Support says, and `feature-request/` sends a reader

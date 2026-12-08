@@ -6,7 +6,7 @@
 <title>Infomercial &middot; Release notes</title>
 <meta name="description" content="What's changed in Infomercial, build by build.">
 <meta name="theme-color" content="#FBFAF5">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <link rel="canonical" href="https://infomercial.nyc/release-notes/">
 <meta property="og:type" content="website">
@@ -19,78 +19,22 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Download on the App Store, over an iPhone showing Infomercial's On Air: the colour bars with the name across them, the daily game and the daily question, and a post hidden as static. Around it, a crayon star, a tomato and a reply bubble.">
 <meta name="twitter:card" content="summary_large_image">
-<!-- Set like Support, Terms and Privacy, with two things of its own: a
-     heading for each build, and a block of colour naming each kind of
-     change, in the set's lettering. -->
-<style>
-  @font-face { font-family: "Hanken Grotesk"; font-weight: 400; src: url("../fonts/HankenGrotesk-Regular.ttf") format("truetype"); font-display: swap; }
-  @font-face { font-family: "Hanken Grotesk"; font-weight: 500; src: url("../fonts/HankenGrotesk-Medium.ttf") format("truetype"); font-display: swap; }
-  @font-face { font-family: "Hanken Grotesk"; font-weight: 700; src: url("../fonts/HankenGrotesk-Bold.ttf") format("truetype"); font-display: swap; }
-  @font-face { font-family: "VT323"; src: url("../fonts/VT323-Regular.ttf") format("truetype"); font-display: swap; }
-  html { -webkit-text-size-adjust: 100%; }
-  body { background: #FBFAF5; color: #0E1440;
-         font-family: "Hanken Grotesk", 'Helvetica Neue', Helvetica, Arial, sans-serif;
-         max-width: 620px; margin: 0 auto; padding: 48px 20px; line-height: 1.55; }
-  h1 { color: #1B33D6; font-size: 34px; line-height: 1.1; margin: 0 0 24px;
-       padding-bottom: 14px; border-bottom: 2px solid #1B33D6; }
-  ul { list-style: square; padding-left: 20px; margin: 8px 0 0; }
-  li { margin: 6px 0; }
-  li::marker { color: var(--stock, #1B33D6); }
-  .quiet { color: rgba(14, 20, 64, 0.62); font-size: 13px; }
-  a { color: #1B33D6; }
-  hr { border: 0; border-top: 1px solid rgba(27, 51, 214, 0.22); margin: 36px 0 20px; }
-  h1 { position: relative; }
-  .back { position: absolute; right: 100%; top: calc(.55em - 1px); transform: translateY(-50%);
-          display: flex; align-items: center; justify-content: flex-end; box-sizing: border-box;
-          width: 40px; height: 44px; padding-right: 11px; color: #1B33D6;
-          -webkit-tap-highlight-color: transparent; }
-  @media (max-width: 691px) { body { padding-left: 36px; } }
-  .back svg { width: 11px; height: 20px; overflow: visible; fill: none; stroke: currentColor;
-              stroke-width: 2.8; stroke-linecap: square; }
-  .back:hover, .back:active { background: #1B33D6; color: #fff; }
-  .back:focus-visible { outline: 2px solid #1B33D6; outline-offset: 3px; }
-
-  /* A build: its number in the blue, and the day it went out beside it.
-     What is in it hangs from it on a rule stood on end, a step in. */
-  h2 { color: #1B33D6; font-size: 24px; line-height: 1.2; margin: 40px 0 0; }
-  h1 + h2 { margin-top: 0; }
-  h2 .when { margin-left: 8px; color: rgba(14, 20, 64, 0.62); font-size: 15px; font-weight: 400; }
-  .items { margin-top: 12px; padding-left: 18px; border-left: 2px solid #1B33D6; }
-  .items > p { margin: 0; }
-
-  /* A kind of change: its name on a block of colour and how many, right
-     after it. Its squares down the list are the same colour. */
-  .new { --stock: #3DBE7B; } .tidier { --stock: #79C3F2; }
-  .faster { --stock: #FF8A3D; } .fixed { --stock: #F06CB0; }
-  h3 { display: flex; align-items: center; gap: 8px; margin: 22px 0 0;
-       font: 400 19px/1 "VT323", ui-monospace, monospace; letter-spacing: .04em; text-transform: uppercase; }
-  .items > section:first-child h3 { margin-top: 0; }
-  h3 .tag { padding: 3px 8px 2px; background: var(--stock); color: #0E1440; }
-  h3 .count { color: #1B33D6; }
-  /* The small print, as the front page has it: the release notes, a
-     rule, then the pages about the app, and no dots. On the narrowest
-     phones the rule is the break between two lines. */
-  .foot a { white-space: nowrap; }
-  .foot a + a, .foot .bar, .foot .bar + a { margin-left: 14px; }
-  .foot .bar { color: rgba(14, 20, 64, 0.3); }
-  @media (max-width: 359px) {
-    .foot .bar { display: block; height: 6px; margin: 0; overflow: hidden; color: transparent; }
-    .foot .bar + a { margin-left: 0; }
-  }
-</style>
+<link rel="stylesheet" href="../site.css?v=24">
 </head>
-<body>
-<h1><a class="back" href="../" aria-label="Back to the front page"><svg viewBox="0 0 12 22" aria-hidden="true"><polyline points="10,2 2,11 10,20"/></svg></a>Release notes</h1>
+<body class="notes">
+<div class="head"><a class="back" href="../" aria-label="Back to the front page"><svg viewBox="0 0 12 22" aria-hidden="true"><polyline points="10,2 2,11 10,20"/></svg></a><h1>Release notes</h1></div>
 
-<!-- Every build, newest first, with the day it went out. The next one
-     goes over the newest before it ships, under its number alone, and its
-     notes are what the App Store's What's New says. Only what has been
-     merged goes here, a line each in plain words: nothing still being
-     worked on, and nothing about how it was built. -->
-<h2>1.5.8<span class="when">7 December 2026</span></h2>
+<!-- Every build, newest first, with the day it went out. The newest is
+     open and the rest fold to their line. The next one goes over the newest
+     before it ships, open, and the one under it loses its open. Its notes
+     are what the App Store's What's New says. Only what has been merged
+     goes here, a line each in plain words: nothing still being worked on,
+     and nothing about how it was built. -->
+<details class="build" open>
+<summary><h2>1.5.8<span class="when">7 December 2026</span></h2></summary>
 <div class="items">
 <section class="new">
-  <h3><span class="tag">New</span><span class="count" aria-label="5 changes">5</span></h3>
+  <h3><span class="tag">New</span></h3>
   <ul>
     <li>The + key opens a drawer to post from, wherever you are</li>
     <li>Make a tier list right in the drawer</li>
@@ -101,7 +45,7 @@
 </section>
 
 <section class="tidier">
-  <h3><span class="tag">Tidier</span><span class="count" aria-label="6 changes">6</span></h3>
+  <h3><span class="tag">Tidier</span></h3>
   <ul>
     <li>A fresh look for On Air, profiles and the name</li>
     <li>A shorter setup, the same way through every step</li>
@@ -113,18 +57,20 @@
 </section>
 
 <section class="fixed">
-  <h3><span class="tag">Fixed</span><span class="count" aria-label="2 changes">2</span></h3>
+  <h3><span class="tag">Fixed</span></h3>
   <ul>
     <li>A follow that doesn't go through is put back</li>
     <li>Lots of little ones</li>
   </ul>
 </section>
 </div>
+</details>
 
-<h2>1.4.24<span class="when">1 December 2026</span></h2>
+<details class="build">
+<summary><h2>1.4.24<span class="when">1 December 2026</span></h2></summary>
 <div class="items">
 <section class="new">
-  <h3><span class="tag">New</span><span class="count" aria-label="3 changes">3</span></h3>
+  <h3><span class="tag">New</span></h3>
   <ul>
     <li>Re-run a post to put it on your followers' On Air</li>
     <li>An Upcoming shelf for shows waiting on new episodes</li>
@@ -133,7 +79,7 @@
 </section>
 
 <section class="tidier">
-  <h3><span class="tag">Tidier</span><span class="count" aria-label="4 changes">4</span></h3>
+  <h3><span class="tag">Tidier</span></h3>
   <ul>
     <li>Hidden posts are a slim strip of static you tap to see</li>
     <li>Holding a post feels better, with Report and Block under More</li>
@@ -143,25 +89,27 @@
 </section>
 
 <section class="fixed">
-  <h3><span class="tag">Fixed</span><span class="count" aria-label="2 changes">2</span></h3>
+  <h3><span class="tag">Fixed</span></h3>
   <ul>
     <li>Long show names wrap more neatly on posts</li>
     <li>Lots of little ones</li>
   </ul>
 </section>
 </div>
+</details>
 
-<h2>1.4.11<span class="when">25 November 2026</span></h2>
+<details class="build">
+<summary><h2>1.4.11<span class="when">25 November 2026</span></h2></summary>
 <div class="items">
 <section class="new">
-  <h3><span class="tag">New</span><span class="count" aria-label="1 change">1</span></h3>
+  <h3><span class="tag">New</span></h3>
   <ul>
     <li>Follow anyone to see their posts on On Air</li>
   </ul>
 </section>
 
 <section class="tidier">
-  <h3><span class="tag">Tidier</span><span class="count" aria-label="4 changes">4</span></h3>
+  <h3><span class="tag">Tidier</span></h3>
   <ul>
     <li>A cleaner You page you can edit in place</li>
     <li>One send key for posts, replies, answers and tier lists</li>
@@ -171,18 +119,20 @@
 </section>
 
 <section class="fixed">
-  <h3><span class="tag">Fixed</span><span class="count" aria-label="2 changes">2</span></h3>
+  <h3><span class="tag">Fixed</span></h3>
   <ul>
     <li>New friends no longer show under "In your contacts"</li>
     <li>Lots of little ones</li>
   </ul>
 </section>
 </div>
+</details>
 
-<h2>1.3.31<span class="when">22 November 2026</span></h2>
+<details class="build">
+<summary><h2>1.3.31<span class="when">22 November 2026</span></h2></summary>
 <div class="items">
 <section class="new">
-  <h3><span class="tag">New</span><span class="count" aria-label="3 changes">3</span></h3>
+  <h3><span class="tag">New</span></h3>
   <ul>
     <li>Pick a top 4 for your channel</li>
     <li>Save a show to watch later</li>
@@ -191,7 +141,7 @@
 </section>
 
 <section class="tidier">
-  <h3><span class="tag">Tidier</span><span class="count" aria-label="10 changes">10</span></h3>
+  <h3><span class="tag">Tidier</span></h3>
   <ul>
     <li>A shorter setup that welcomes you into On Air</li>
     <li>You is your top 4, then Shows and Activity</li>
@@ -207,25 +157,27 @@
 </section>
 
 <section class="fixed">
-  <h3><span class="tag">Fixed</span><span class="count" aria-label="2 changes">2</span></h3>
+  <h3><span class="tag">Fixed</span></h3>
   <ul>
     <li>Long show names wrap instead of being cut</li>
     <li>Lots of little ones</li>
   </ul>
 </section>
 </div>
+</details>
 
-<h2>1.3.19<span class="when">21 November 2026</span></h2>
+<details class="build">
+<summary><h2>1.3.19<span class="when">21 November 2026</span></h2></summary>
 <div class="items">
 <section class="new">
-  <h3><span class="tag">New</span><span class="count" aria-label="1 change">1</span></h3>
+  <h3><span class="tag">New</span></h3>
   <ul>
     <li>Reply to answers on the daily question</li>
   </ul>
 </section>
 
 <section class="tidier">
-  <h3><span class="tag">Tidier</span><span class="count" aria-label="4 changes">4</span></h3>
+  <h3><span class="tag">Tidier</span></h3>
   <ul>
     <li>The daily question gets a look of its own</li>
     <li>Your Watching shelf is posters again</li>
@@ -235,35 +187,39 @@
 </section>
 
 <section class="fixed">
-  <h3><span class="tag">Fixed</span><span class="count" aria-label="2 changes">2</span></h3>
+  <h3><span class="tag">Fixed</span></h3>
   <ul>
     <li>The colour round's dials match the poster</li>
     <li>Lots of little ones</li>
   </ul>
 </section>
 </div>
+</details>
 
-<h2>1.3.13<span class="when">21 November 2026</span></h2>
+<details class="build">
+<summary><h2>1.3.13<span class="when">21 November 2026</span></h2></summary>
 <div class="items">
 <section class="new">
-  <h3><span class="tag">New</span><span class="count" aria-label="1 change">1</span></h3>
+  <h3><span class="tag">New</span></h3>
   <ul>
     <li>Invite links for friends and group chats that make you friends in the app</li>
   </ul>
 </section>
 
 <section class="tidier">
-  <h3><span class="tag">Tidier</span><span class="count" aria-label="1 change">1</span></h3>
+  <h3><span class="tag">Tidier</span></h3>
   <ul>
     <li>A new You page</li>
   </ul>
 </section>
 </div>
+</details>
 
-<h2>1.2.10<span class="when">18 November 2026</span></h2>
+<details class="build">
+<summary><h2>1.2.10<span class="when">18 November 2026</span></h2></summary>
 <div class="items">
 <section class="tidier">
-  <h3><span class="tag">Tidier</span><span class="count" aria-label="3 changes">3</span></h3>
+  <h3><span class="tag">Tidier</span></h3>
   <ul>
     <li>A tighter feed</li>
     <li>A calmer You and Guide</li>
@@ -272,18 +228,20 @@
 </section>
 
 <section class="fixed">
-  <h3><span class="tag">Fixed</span><span class="count" aria-label="2 changes">2</span></h3>
+  <h3><span class="tag">Fixed</span></h3>
   <ul>
     <li>A reply notification opens the post</li>
     <li>Lots of little ones</li>
   </ul>
 </section>
 </div>
+</details>
 
-<h2>1.2.7<span class="when">16 November 2026</span></h2>
+<details class="build">
+<summary><h2>1.2.7<span class="when">16 November 2026</span></h2></summary>
 <div class="items">
 <section class="new">
-  <h3><span class="tag">New</span><span class="count" aria-label="4 changes">4</span></h3>
+  <h3><span class="tag">New</span></h3>
   <ul>
     <li>But Wait!, a daily game of five questions</li>
     <li>Throw a tomato at a post, one a day</li>
@@ -293,7 +251,7 @@
 </section>
 
 <section class="tidier">
-  <h3><span class="tag">Tidier</span><span class="count" aria-label="3 changes">3</span></h3>
+  <h3><span class="tag">Tidier</span></h3>
   <ul>
     <li>A cleaner top of On Air</li>
     <li>Watching now tells you more</li>
@@ -302,7 +260,7 @@
 </section>
 
 <section class="fixed">
-  <h3><span class="tag">Fixed</span><span class="count" aria-label="3 changes">3</span></h3>
+  <h3><span class="tag">Fixed</span></h3>
   <ul>
     <li>Sign in hiccups</li>
     <li>The keyboard covering Post</li>
@@ -310,11 +268,13 @@
   </ul>
 </section>
 </div>
+</details>
 
-<h2>1.1.0<span class="when">11 November 2026</span></h2>
+<details class="build">
+<summary><h2>1.1.0<span class="when">11 November 2026</span></h2></summary>
 <div class="items">
 <section class="new">
-  <h3><span class="tag">New</span><span class="count" aria-label="6 changes">6</span></h3>
+  <h3><span class="tag">New</span></h3>
   <ul>
     <li>Find friends from your contacts</li>
     <li>Tag shows with # in posts and replies</li>
@@ -326,7 +286,7 @@
 </section>
 
 <section class="tidier">
-  <h3><span class="tag">Tidier</span><span class="count" aria-label="3 changes">3</span></h3>
+  <h3><span class="tag">Tidier</span></h3>
   <ul>
     <li>Setup is half as long</li>
     <li>A cleaner You page and menu</li>
@@ -335,7 +295,7 @@
 </section>
 
 <section class="faster">
-  <h3><span class="tag">Faster</span><span class="count" aria-label="4 changes">4</span></h3>
+  <h3><span class="tag">Faster</span></h3>
   <ul>
     <li>Pretty much everything got faster</li>
     <li>Changing channel is instant</li>
@@ -345,22 +305,27 @@
 </section>
 
 <section class="fixed">
-  <h3><span class="tag">Fixed</span><span class="count" aria-label="3 changes">3</span></h3>
+  <h3><span class="tag">Fixed</span></h3>
   <ul>
-    <li>Phone-in likes don't crash the app</li>
+    <li>Liking an answer to the daily question doesn't crash the app</li>
     <li>Likes stick on a patchy connection</li>
     <li>Lots of little ones</li>
   </ul>
 </section>
 </div>
+</details>
 
-<h2>1.0.0<span class="when">5 November 2026</span></h2>
+<details class="build">
+<summary><h2>1.0.0<span class="when">5 November 2026</span></h2></summary>
 <div class="items">
 <p>Our original release.</p>
 </div>
+</details>
 
-<hr>
-<p class="quiet foot"><a href="../launch-posters/">Launch posters</a><span class="bar" aria-hidden="true">|</span><a href="../support/">Support</a><a href="../privacy/">Privacy Policy</a><a href="../terms/">Terms</a></p>
+<nav class="links" aria-label="More">
+  <p class="pages"><a href="./" aria-current="page">Release notes</a><i class="bar" aria-hidden="true"></i><a href="../launch-posters/">Launch posters</a></p>
+  <p class="fine"><a href="../support/">Support</a><a href="../privacy/">Privacy</a><a href="../terms/">Terms</a></p>
+</nav>
 
 </body>
 </html>
