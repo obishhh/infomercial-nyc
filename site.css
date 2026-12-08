@@ -93,7 +93,7 @@ html:has(body.home) { overflow: auto; }
      bare paper below them. */
   .phone { height: calc(var(--w) * 1.2); }
   .mark.star   { width: calc(var(--w) * .36); left: calc(var(--w) * -.19); top: calc(var(--w) * .06); }
-  .mark.tomato { width: calc(var(--w) * .33); left: calc(var(--w) * .83);  top: calc(var(--w) * -.14); }
+  .mark.tomato { width: calc(var(--w) * .33); left: calc(var(--w) * .80);  top: calc(var(--w) * -.14); }
   .mark.reply  { display: none; }
 }
 
