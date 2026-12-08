@@ -54,16 +54,16 @@ html:has(body.home) { overflow: auto; }
 .badge { display: grid; padding: 8px; -webkit-tap-highlight-color: transparent; }
 /* Apple's badge, as Apple draws it, with clear room round it. */
 .badge img { display: block; grid-area: 1 / 1; width: auto; height: 52px; }
-/* Under a pointer, focused or held down, it is Apple's black badge in
-   place of the white: no movement, no glow. The black one is always
-   there, under the white, and comes to the top: on an iPhone a tap that
-   shows something hidden is taken as a hover and not followed, so
-   nothing here is ever hidden or shown. */
+/* Under a pointer, held down under one, or focused from the keyboard,
+   it is Apple's black badge in place of the white: no movement, no glow.
+   The black one is always there, under the white, and comes to the top.
+   A finger changes nothing: on an iPhone a tap that changes the page
+   under it can be taken as a hover and not followed. */
 .badge .off { z-index: 1; }
 .badge:focus-visible { outline: none; }
-.badge:focus-visible .on, .badge:active .on { z-index: 2; }
+.badge:focus-visible .on { z-index: 2; }
 @media (hover: hover) {
-  .badge:hover .on { z-index: 2; }
+  .badge:hover .on, .badge:active .on { z-index: 2; }
 }
 @media (min-width: 700px) and (min-height: 700px) { .badge img { height: 64px; } }
 @media (max-height: 620px) { .badge img { height: 44px; } }
