@@ -50,7 +50,12 @@ body.home {
 @media (min-width: 700px) { body.home { --w: min(560px, 47vw, 56.5dvh); } }
 html:has(body.home) { overflow: auto; }
 
-.get { display: grid; place-items: center; }
+.get { display: grid; place-items: center; align-content: center; }
+/* On a phone, a word on top of the badge: it is there to be tapped. */
+.get .tap { display: none; }
+@media (max-width: 699px) {
+  .get .tap { display: block; margin-bottom: -2px; font: 400 17px/1 "VT323", ui-monospace, monospace; letter-spacing: .06em; text-transform: uppercase; color: var(--blue); }
+}
 .badge { display: grid; padding: 8px; -webkit-tap-highlight-color: transparent; }
 /* Apple's badge, as Apple draws it, with clear room round it. */
 .badge img { display: block; grid-area: 1 / 1; width: auto; height: 52px; }
