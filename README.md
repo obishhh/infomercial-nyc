@@ -62,6 +62,7 @@ them.
 Hanken Grotesk, League Gothic and VT323 are under the SIL Open Font License,
 and each licence is beside its font. They are the app's three faces: League
 Gothic for headings, VT323 only on the set's own surfaces, and Hanken Grotesk
-for everything people read. Nor is `app-store.svg`: the Download on the App
-Store badge is Apple's, and so is the iPhone in `on-air.webp`, both used as
+for everything people read. Nor are `app-store.svg` and
+`app-store-black.svg`: the Download on the App Store badges are Apple's
+(the white one at rest, the black under a pointer), and so is the iPhone in `on-air.webp`, both used as
 Apple's marketing guidelines allow.
