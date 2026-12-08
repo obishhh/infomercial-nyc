@@ -81,6 +81,5 @@
 
   wall.querySelectorAll('.pick').forEach(function (p) {
     p.setAttribute('aria-expanded', 'false');
-    p.setAttribute('aria-haspopup', 'true');
   });
 })();

@@ -6,7 +6,7 @@
 @font-face { font-family: "Hanken Grotesk"; font-weight: 700; src: url("/fonts/HankenGrotesk-Bold.ttf") format("truetype"); font-display: swap; }
 @font-face { font-family: "League Gothic"; src: url("/fonts/LeagueGothic.ttf") format("truetype"); font-display: swap; }
 
-:root { color-scheme: light; --paper: #FBFAF5; --blue: #1B33D6; --yellow: #FFD92E; --ink: #0E1440; --soft: rgba(14, 20, 64, .62); }
+:root { color-scheme: light; --paper: #FBFAF5; --blue: #1B33D6; --ink: #0E1440; --soft: rgba(14, 20, 64, .62); }
 
 * { box-sizing: border-box; }
 html, body { margin: 0; background: var(--paper); }
@@ -62,13 +62,12 @@ h1 { margin: 0; font: 400 64px/0.9 "League Gothic", Impact, sans-serif; text-tra
 @media (hover: hover) { .key:hover { background: var(--blue); color: #fff; } }
 /* Copied, it has done its job: the word stays, the caret goes. */
 .key.done::after { content: none; }
-button:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
 
 .small { margin: 0; max-width: 34em; font-size: 14px; line-height: 1.4; color: var(--soft); }
 .small b { color: var(--blue); }
 .small[hidden] { display: none; }
 
-a:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
 
 /* The steps: one up at a time, in the one place. Each is a line saying
    what to do, at a key's size, and its key. */
