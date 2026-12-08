@@ -16,7 +16,7 @@ body {
   font-family: "Hanken Grotesk", "Helvetica Neue", Helvetica, Arial, sans-serif; color: var(--ink);
   -webkit-font-smoothing: antialiased;
 }
-main { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px; max-width: 420px; width: 100%; margin: 0 auto; }
+main { margin: auto; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px; max-width: 420px; width: 100%; }
 
 /* The icon, cut to the corners a phone gives it and lifted off the paper on
    its own shadow. Over it, a sheet of glass: an edge that catches the light
@@ -91,8 +91,8 @@ a:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
 
 a.get-only { margin-top: 8px; }
 a.get-only[hidden] { display: none; }
-/* For somebody who has it already: a quiet line, well clear of the key. */
-#have { margin-top: 28px; }
-#have { line-height: 1.6; }
+/* For somebody who has it already: a quiet line at the foot of the page,
+   in the middle, the middle of the page left to the steps. */
+#have { flex: none; max-width: none; margin-top: 40px; text-align: center; line-height: 1.6; }
 #have a { color: var(--blue); font-weight: 700; text-decoration: none; }
 #have[hidden] { display: none; }
