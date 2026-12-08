@@ -84,14 +84,15 @@ html:has(body.home) { overflow: auto; }
 .mark.tomato { width: calc(var(--w) * .364); left: calc(var(--w) * 1.13);  top: calc(var(--w) * -.163); transform: rotate(9deg); }
 .mark.reply  { width: calc(var(--w) * .325); left: calc(var(--w) * 1.15);  top: calc(var(--w) * .496);  transform: rotate(-6deg); }
 /* On a phone it stands smaller, with room either side, and more of it in
-   view to fill the page. The star and the tomato come in large, just over
-   its edges; the reply sits low on the right, beside it. */
+   view to fill the page. The star and the tomato come in large, well over
+   its edges and clear of the screen's; the reply sits low on the right,
+   on its edge. */
 @media (max-width: 699px) {
   body.home { --w: min(560px, 66vw, 43.6dvh); }
   .phone { height: calc(var(--w) * 1.27); }
-  .mark.star   { width: calc(var(--w) * .36); left: calc(var(--w) * -.29); top: calc(var(--w) * .06); }
-  .mark.tomato { width: calc(var(--w) * .33); left: calc(var(--w) * .93);  top: calc(var(--w) * -.11); }
-  .mark.reply  { width: calc(var(--w) * .19); left: calc(var(--w) * 1.04); top: calc(var(--w) * .58); }
+  .mark.star   { width: calc(var(--w) * .36); left: calc(var(--w) * -.19); top: calc(var(--w) * .06); }
+  .mark.tomato { width: calc(var(--w) * .33); left: calc(var(--w) * .83);  top: calc(var(--w) * -.11); }
+  .mark.reply  { width: calc(var(--w) * .19); left: calc(var(--w) * 1.0);  top: calc(var(--w) * .58); }
 }
 
 
