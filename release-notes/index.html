@@ -6,9 +6,7 @@
 <title>Infomercial &middot; Release notes</title>
 <meta name="description" content="What's changed in Infomercial, build by build.">
 <meta name="theme-color" content="#FBFAF5">
-<!-- The box at the top sends what is typed in it to the website's own
-     database, which is not the app's, and nowhere else. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; font-src 'self'; img-src 'self'; connect-src https://sevwmqmzawqldbnoyeng.supabase.co; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <link rel="canonical" href="https://infomercial.nyc/release-notes/">
 <meta property="og:type" content="website">
@@ -16,16 +14,22 @@
 <meta property="og:site_name" content="Infomercial">
 <meta property="og:title" content="Infomercial · Release notes">
 <meta property="og:description" content="What's changed in Infomercial, build by build.">
-<meta property="og:image" content="https://infomercial.nyc/preview.png?v=2">
+<meta property="og:image" content="https://infomercial.nyc/preview.png?v=3">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Download on the App Store, over an iPhone showing Infomercial's On Air: the colour bars with the name across them, the daily game and the daily question, and a post hidden as static. Around it, a crayon star, a tomato and a reply bubble.">
 <meta name="twitter:card" content="summary_large_image">
-<!-- Set like Support, Terms and Privacy, with three things of its own: a
-     box to ask for something at the top, a heading for each build, and a
-     block of colour naming each kind of change, in the set's lettering. -->
+<!-- Set like Support, Terms and Privacy, with two things of its own: a
+     heading for each build, and a block of colour naming each kind of
+     change, in the set's lettering. -->
 <style>
+  @font-face { font-family: "Hanken Grotesk"; font-weight: 400; src: url("../fonts/HankenGrotesk-Regular.ttf") format("truetype"); font-display: swap; }
+  @font-face { font-family: "Hanken Grotesk"; font-weight: 500; src: url("../fonts/HankenGrotesk-Medium.ttf") format("truetype"); font-display: swap; }
+  @font-face { font-family: "Hanken Grotesk"; font-weight: 700; src: url("../fonts/HankenGrotesk-Bold.ttf") format("truetype"); font-display: swap; }
   @font-face { font-family: "VT323"; src: url("../fonts/VT323-Regular.ttf") format("truetype"); font-display: swap; }
   html { -webkit-text-size-adjust: 100%; }
   body { background: #FBFAF5; color: #0E1440;
-         font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+         font-family: "Hanken Grotesk", 'Helvetica Neue', Helvetica, Arial, sans-serif;
          max-width: 620px; margin: 0 auto; padding: 48px 20px; line-height: 1.55; }
   h1 { color: #1B33D6; font-size: 34px; line-height: 1.1; margin: 0 0 24px;
        padding-bottom: 14px; border-bottom: 2px solid #1B33D6; }
@@ -49,6 +53,7 @@
   /* A build: its number in the blue, and the day it went out beside it.
      What is in it hangs from it on a rule stood on end, a step in. */
   h2 { color: #1B33D6; font-size: 24px; line-height: 1.2; margin: 40px 0 0; }
+  h1 + h2 { margin-top: 0; }
   h2 .when { margin-left: 8px; color: rgba(14, 20, 64, 0.62); font-size: 15px; font-weight: 400; }
   .items { margin-top: 12px; padding-left: 18px; border-left: 2px solid #1B33D6; }
   .items > p { margin: 0; }
@@ -62,49 +67,6 @@
   .items > section:first-child h3 { margin-top: 0; }
   h3 .tag { padding: 3px 8px 2px; background: var(--stock); color: #0E1440; }
   h3 .count { color: #1B33D6; }
-  /* The box to ask for something: what it asks, in the blue of a
-     question on Support, a box on the paper, square, at a size a phone types
-     in without zooming, and a key inverted while it is down. */
-  label { display: block; margin: 0 0 8px; color: #1B33D6; font-size: 18px; font-weight: 400; line-height: 1.25; }
-  /* One line to start with, and it grows a line at a time as it is
-     typed in (request.js), up to half the screen, past which it scrolls.
-     Room is kept at its far end for the key that sends. */
-  .box { position: relative; }
-  textarea { display: block; box-sizing: border-box; width: 100%; max-height: 50vh; margin: 0; padding: 10px 52px 10px 12px;
-             border: 2px solid #1B33D6; border-radius: 0; background: #fff; color: #0E1440; resize: none; overflow-y: hidden;
-             font: 16px/1.45 'Helvetica Neue', Helvetica, Arial, sans-serif; -webkit-appearance: none; appearance: none; }
-  textarea:focus { outline: 2px solid #1B33D6; outline-offset: 2px; }
-  ::placeholder { color: rgba(14, 20, 64, 0.4); }
-  /* A field a person never sees. Something filling every box in fills it,
-     and nothing is sent. */
-  .trap { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
-  /* The app's send key, in the box's bottom corner: a disc of 30 in a full
-     touch, an arrow in the set's squares. Waiting is the outline; with
-     something typed it is the loud key, the blue with the yellow arrow.
-     Either inverts while it is down. Sending, the arrow gives way to the
-     stand-by blocks. */
-  .key { position: absolute; right: 2px; bottom: 2px; width: 44px; height: 44px; padding: 0; margin: 0;
-         display: flex; align-items: center; justify-content: center; border: 0; background: none;
-         cursor: pointer; -webkit-appearance: none; appearance: none; -webkit-tap-highlight-color: transparent; }
-  .key .face { display: flex; align-items: center; justify-content: center; box-sizing: border-box;
-               width: 30px; height: 30px; border-radius: 50%; border: 1.5px solid #1B33D6; background: #fff; color: #1B33D6; }
-  .key.ready .face { background: #1B33D6; color: #FFD92E; }
-  .key:active .face { background: #1B33D6; color: #fff; }
-  .key.ready:active .face { background: #FFD92E; color: #1B33D6; }
-  @media (hover: hover) { .key:hover .face { background: #1B33D6; color: #fff; }
-                          .key.ready:hover .face { background: #FFD92E; color: #1B33D6; } }
-  .key:focus-visible { outline: none; }
-  .key:focus-visible .face { outline: 2px solid #1B33D6; outline-offset: 2px; }
-  .key svg { display: block; width: 14px; height: 18px; fill: currentColor; }
-  .key .blocks { display: none; gap: 2px; }
-  .key .blocks i { width: 4px; height: 4px; background: currentColor; }
-  .key.busy { cursor: default; }
-  .key.busy svg { display: none; }
-  .key.busy .blocks { display: flex; }
-  .said:empty { display: none; }
-  .said { margin: 10px 0 0; font-size: 15px; }
-  .said.fault { color: #D92027; }
-
   /* The small print, as the front page has it: the release notes, a
      rule, then the pages about the app, and no dots. On the narrowest
      phones the rule is the break between two lines. */
@@ -119,22 +81,6 @@
 </head>
 <body>
 <h1><a class="back" href="../" aria-label="Back to the front page"><svg viewBox="0 0 12 22" aria-hidden="true"><polyline points="10,2 2,11 10,20"/></svg></a>Release notes</h1>
-
-<!-- Ask for something. What is typed goes to the website's own database by
-     request.js; it is read on that project's dashboard. -->
-<form id="request" novalidate>
-  <div class="box">
-    <textarea id="words" name="words" rows="1" maxlength="1000" aria-label="Request a feature" placeholder="Type here to request a feature"></textarea>
-    <button class="key" id="send" type="submit" aria-label="Send"><span class="face"><svg viewBox="0 0 14 18" aria-hidden="true"><rect x="6" y="0" width="2" height="2"/><rect x="4" y="2" width="2" height="2"/><rect x="6" y="2" width="2" height="2"/><rect x="8" y="2" width="2" height="2"/><rect x="2" y="4" width="2" height="2"/><rect x="6" y="4" width="2" height="2"/><rect x="10" y="4" width="2" height="2"/><rect x="0" y="6" width="2" height="2"/><rect x="6" y="6" width="2" height="2"/><rect x="12" y="6" width="2" height="2"/><rect x="6" y="8" width="2" height="2"/><rect x="6" y="10" width="2" height="2"/><rect x="6" y="12" width="2" height="2"/><rect x="6" y="14" width="2" height="2"/><rect x="6" y="16" width="2" height="2"/></svg><span class="blocks" aria-hidden="true"><i></i><i></i><i></i></span></span></button>
-  </div>
-  <div class="trap" aria-hidden="true">
-    <label for="website">Leave this empty</label>
-    <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
-  </div>
-  <p class="said" id="said" role="status" aria-live="polite"></p>
-  <noscript><p class="said fault">This needs JavaScript. Or email
-  <a href="mailto:desk@infomercial.nyc">desk@infomercial.nyc</a>.</p></noscript>
-</form>
 
 <!-- Every build, newest first, with the day it went out. The next one
      goes over the newest before it ships, under its number alone, and its
@@ -414,8 +360,7 @@
 </div>
 
 <hr>
-<p class="quiet foot"><a href="../support/">Support</a><a href="../privacy/">Privacy Policy</a><a href="../terms/">Terms</a></p>
+<p class="quiet foot"><a href="../launch-posters/">Launch posters</a><span class="bar" aria-hidden="true">|</span><a href="../support/">Support</a><a href="../privacy/">Privacy Policy</a><a href="../terms/">Terms</a></p>
 
-<script src="request.js?v=3"></script>
 </body>
 </html>
