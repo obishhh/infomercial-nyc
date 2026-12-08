@@ -188,10 +188,14 @@ body.notes { max-width: 660px; margin: 0 auto; padding: max(44px, env(safe-area-
 .build summary:focus-visible { outline-offset: 0; }
 .build h2 { display: flex; align-items: baseline; gap: 12px; margin: 0;
             font: 400 40px/1 "League Gothic", Impact, sans-serif; color: var(--blue); }
-.build .when { font: 400 15px/1 var(--text); color: var(--soft); }
+/* The number and the date each stand in a column as wide as the
+   widest, so the dates and their carets line up down the page. */
+.build .num { flex: none; min-width: 1.7em; }
+.build .when { display: inline-flex; align-items: baseline; justify-content: space-between; gap: 12px;
+               min-width: 7.1em; font: 400 15px/1 var(--text); color: var(--soft); }
 /* The caret, after the date and centred on its lowercase: down while
    folded, up while open. */
-.build .when::after { content: ""; display: inline-block; width: 7px; height: 7px; margin-left: 12px;
+.build .when::after { content: ""; display: inline-block; flex: none; width: 7px; height: 7px;
                       border: solid var(--blue); border-width: 0 2.2px 2.2px 0;
                       transform: translateY(-3.3px) rotate(45deg); }
 .build[open] .when::after { transform: translateY(1.7px) rotate(-135deg); }
