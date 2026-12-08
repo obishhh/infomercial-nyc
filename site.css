@@ -174,46 +174,36 @@ body.posters { overflow-x: clip; max-width: 1200px; margin: 0 auto; padding: max
 .b9 .tape.r { width: 23.1cqw; right: -6.9cqw; top: -2.1cqw; --lean: 35deg; }
 
 
-/* The release notes: the title as the posters have it, then the newest
-   build open on its own, its number in the station's face and the day it
-   went out under it. Under "Earlier builds", a table: a row a build, the
-   number over the day and beside them the gist, a caret at the far end.
-   A row unfolds in place; what is in a build hangs from a rule stood on
-   end. */
+/* The release notes: the title as the posters have it, then a build a
+   row, its number in the station's face over the day it went out, a
+   caret at the far end. The newest stands open, larger; the rest fold to
+   their row and unfold in place. What is in a build hangs from a rule
+   stood on end. */
 body.notes { max-width: 660px; margin: 0 auto; padding: max(44px, env(safe-area-inset-top)) 20px 40px; line-height: 1.55; }
 @media (max-width: 731px) { body.notes { padding-left: 40px; } }
 @media (max-width: 460px) { body.notes { padding-left: 36px; } }
 
+.build + .build { border-top: 1px solid rgba(27, 51, 214, .15); }
 .build summary { display: block; list-style: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .build summary::-webkit-details-marker { display: none; }
 .build summary:focus-visible { outline-offset: 0; }
-/* A row: the number over the day in a column as wide as the longest day,
-   the gist beside them, the caret at the end. */
-.build h2 { display: grid; grid-template-columns: 6.4rem minmax(0, 1fr) auto; column-gap: 16px; align-items: center;
+.build h2 { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center;
             margin: 0; padding: 11px 0; font-weight: 400; }
 .build .num { grid-area: 1 / 1; font: 400 28px/1 "League Gothic", Impact, sans-serif; color: var(--blue); }
 .build .when { grid-area: 2 / 1; margin-top: 4px; font: 400 13px/1 var(--text); color: var(--soft); }
-.build .gist { grid-area: 1 / 2 / 3 / 3; font: 400 15px/1.35 var(--text); color: var(--ink); }
-/* Said only while folded: open, the notes say it. */
-.build[open] .gist { visibility: hidden; }
-.build summary h2::after { content: ""; grid-area: 1 / 3 / 3 / 4; width: 8px; height: 8px; margin: 0 4px 0 0;
-                           border: solid var(--blue); border-width: 0 2.2px 2.2px 0; transform: translateY(-2px) rotate(45deg); }
-.build[open] summary h2::after { transform: translateY(2px) rotate(-135deg); }
+/* The caret: down while folded, up while open. */
+.build h2::after { content: ""; grid-area: 1 / 2 / 3 / 3; width: 8px; height: 8px; margin: 0 4px 0 0;
+                   border: solid var(--blue); border-width: 0 2.2px 2.2px 0; transform: translateY(-2px) rotate(45deg); }
+.build[open] h2::after { transform: translateY(2px) rotate(-135deg); }
 .build summary:active { background: var(--blue); }
-.build summary:active .num, .build summary:active .when, .build summary:active .gist { color: #fff; }
+.build summary:active .num, .build summary:active .when { color: #fff; }
 .build summary:active h2::after { border-color: #fff; }
 
-/* The newest, larger, standing on its own. */
+/* The newest, larger. */
 .latest h2 { padding: 18px 0 14px; }
 .latest .num { font-size: 40px; }
 .latest .when { margin-top: 6px; font-size: 15px; }
-
-/* Earlier builds: a small title on the rule that opens the table, and a
-   hairline between rows. */
-.earlier { margin: 12px 0 0; padding-bottom: 6px; border-bottom: 2px solid var(--blue);
-           font: 400 24px/1 "League Gothic", Impact, sans-serif; text-transform: uppercase; color: var(--blue); }
-.earlier ~ .build + .build { border-top: 1px solid rgba(27, 51, 214, .15); }
-.earlier ~ .build .items { margin-top: 4px; }
+.build:not(.latest) .items { margin-top: 4px; }
 
 .items { margin: 2px 0 28px; padding-left: 18px; border-left: 2px solid var(--blue); }
 .items > p { margin: 0; }
