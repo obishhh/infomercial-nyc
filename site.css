@@ -1,218 +1,173 @@
-/* The other front page: one bill, posted on the paper. The app's colours and
-   its four faces, and nothing that scrolls. */
+/* The front page and the launch posters. The app's colours and its three
+   faces: League Gothic for the station, VT323 for the set, Hanken Grotesk
+   for everything people read. */
 
+@font-face { font-family: "Hanken Grotesk"; font-weight: 400; src: url("fonts/HankenGrotesk-Regular.ttf") format("truetype"); font-display: swap; }
+@font-face { font-family: "Hanken Grotesk"; font-weight: 500; src: url("fonts/HankenGrotesk-Medium.ttf") format("truetype"); font-display: swap; }
+@font-face { font-family: "Hanken Grotesk"; font-weight: 700; src: url("fonts/HankenGrotesk-Bold.ttf") format("truetype"); font-display: swap; }
 @font-face { font-family: "League Gothic"; src: url("fonts/LeagueGothic.ttf") format("truetype"); font-display: swap; }
-@font-face { font-family: "VT323"; src: url("fonts/VT323-Regular.ttf") format("truetype"); font-display: swap; }
-@font-face { font-family: "Libre Caslon Text"; font-style: italic; src: url("fonts/LibreCaslonText-Italic.ttf") format("truetype"); font-display: swap; }
 
 :root {
   color-scheme: light;
   --paper: #FBFAF5; --ink: #0E1440; --soft: rgba(14, 20, 64, .62);
-  --blue: #1B33D6; --yellow: #FFD92E; --red: #D92027; --shade: #05093A; --tape: rgba(236, 226, 190, .86);
-  /* Two of the icon's colour bars. */
-  --pink: #FF2FD0; --green: #00D84A;
-  --hair: rgba(27, 51, 214, .28);
+  --blue: #1B33D6; --tape: rgba(236, 226, 190, .86);
+  --text: "Hanken Grotesk", "Helvetica Neue", Helvetica, Arial, sans-serif;
 }
 
 * { box-sizing: border-box; }
-html, body { height: 100%; margin: 0; background: var(--paper); }
-/* The page itself may still be pulled down, so a phone's own pull to
-   refresh works. Locked with overflow: hidden on the body, which a
-   browser hands up to the whole page, it could not be. So the page is
-   the one that scrolls, and the body clips what pokes past it: a tipped
-   bill and its tape never give it anything to scroll to. */
-html { overflow: auto; }
-/* The page is exactly the screen: the bill takes what the two lines under it
-   leave, and nothing runs past the foot. */
-body {
-  height: 100dvh; overflow: hidden; overflow: clip; color: var(--ink);
-  display: grid; grid-template-rows: minmax(0, 1fr) auto; justify-items: center;
-  padding: max(20px, env(safe-area-inset-top)) 16px max(14px, env(safe-area-inset-bottom));
-  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-  -webkit-font-smoothing: antialiased;
-}
+html { background: var(--paper); -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--text); -webkit-font-smoothing: antialiased; }
 ::selection { background: var(--blue); color: #fff; }
-h1, p { margin: 0; }
+p, h1, figure { margin: 0; }
 :focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
-
-.tall { font-family: "League Gothic", Impact, sans-serif; font-weight: 400; text-transform: uppercase; }
-.osd { font-family: "VT323", ui-monospace, monospace; line-height: 1; letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; }
-.voice { font-family: "Libre Caslon Text", Georgia, serif; font-style: italic; }
-
 [hidden] { display: none !important; }
+.unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-/* The wall measures the room, and the bills are cut to fit it: four wide to
-   five tall, as big as the room allows either way. On a phone the keys that
-   change them stand under the bill, in room kept for them; wider, they stand
-   either side of it. */
-.wall { --row: 120px; width: 100%; min-height: 0; container-type: size; display: flex; flex-direction: column; align-items: center; justify-content: space-evenly; }
-.stage {
-  position: relative;
-  /* The room, less the keys and the tile that stand under it. */
-  flex: none; height: min(96cqh - 92px - var(--row), 93cqw * 1.25); aspect-ratio: 4 / 5; margin-bottom: 50px;
-}
-@media (min-width: 600px) {
-  .wall { --g: 64px; }
-  .stage { height: min(96cqh - 42px - var(--row), (100cqw - 2 * var(--g)) * 1.25); margin-bottom: 0; }
-}
-@media (min-width: 860px) and (min-height: 760px) {
-  .wall { --row: 144px; }
-}
-/* One slot for each poster, all in the one place. Only the one that is up is
-   there, and the one coming on while it slides. */
-.slot { position: absolute; inset: 0; }
-.bill {
-  position: absolute; inset: 0; container-type: inline-size;
-  background: var(--blue); color: #fff;
-  box-shadow: 0 1px 2px rgba(14, 20, 64, .18), 0 14px 30px rgba(14, 20, 64, .13);
-  /* A tipped picture drawn tipped came out with an edge in steps on a
-     phone, a stair down the top of the bill. Drawn straight on a layer of
-     its own and the layer tipped, the edge is smoothed, and a clear pixel
-     round it keeps the layer's own edge off the bill's. */
-  will-change: transform; -webkit-backface-visibility: hidden; backface-visibility: hidden;
-  outline: 1px solid transparent;
-}
-/* Each was put up by hand, a little off straight its own way. */
-.t1 { transform: rotate(-1.1deg); } .t2 { transform: rotate(.8deg); }
-.t3 { transform: rotate(-.6deg); }  .t4 { transform: rotate(1.2deg); }
-.t5 { transform: rotate(-1.4deg); } .t6 { transform: rotate(.5deg); }
-.t7 { transform: rotate(-.9deg); }  .t8 { transform: rotate(1deg); }
-.t9 { transform: rotate(-.7deg); }
-/* A printed one is its picture, edge to edge, on paper until it has come. */
-.bill.pic { background: #ECE9DF; }
-.bill.pic img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+/* The small print: the two pages of the site's own on a line, a rule
+   between them, and under them, smaller, the three about the app. */
+.links { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.links p { display: flex; align-items: center; flex-wrap: wrap; justify-content: center; }
+.links a { color: var(--blue); text-decoration: none; line-height: 1; white-space: nowrap; -webkit-tap-highlight-color: transparent; }
+.links .pages a { padding: 8px 12px; font-size: 15px; font-weight: 700; }
+.links .fine a { padding: 6px 9px; font-size: 13px; font-weight: 500; color: rgba(27, 51, 214, .7); }
+.links .bar { flex: none; width: 1.5px; height: 16px; background: var(--blue); }
+.links a:active { background: var(--blue); color: #fff; }
+@media (hover: hover) { .links a:hover { background: var(--blue); color: #fff; } }
 
-/* The keys: an arrow in the blue, a stick with a head on it, inverted
-   while it is down. On a phone the two stand side by side under the bill. */
-.arrow { position: absolute; top: calc(100% + 20px); width: 48px; height: 36px; padding: 0; border: 0; border-radius: 0; background: none; color: var(--blue); display: grid; place-items: center; cursor: pointer; -webkit-appearance: none; appearance: none; -webkit-tap-highlight-color: transparent; }
-.arrow svg { width: 20px; height: 16px; overflow: visible; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: square; stroke-linejoin: miter; }
-.arrow.prev { right: calc(50% + 4px); }
-.arrow.next { left: calc(50% + 4px); }
-.arrow:active { background: var(--blue); color: #fff; }
-@media (hover: hover) { .arrow:hover { background: var(--blue); color: #fff; } }
-/* Wider, either side of it, half way down. */
-@media (min-width: 600px) {
-  .arrow { top: 50%; width: 48px; height: 48px; margin-top: -24px; }
-  .arrow svg { width: 24px; height: 19px; }
-  .arrow.prev { right: auto; left: calc(-4px - var(--g)); }
-  .arrow.next { left: auto; right: calc(-4px - var(--g)); }
-}
-/* Everything printed on the bill is sized off the bill's own width, so it
-   is the same bill at any size. */
-.sheet { position: absolute; inset: 0; padding: 7.4cqw 6.7cqw 6.4cqw; display: flex; flex-direction: column; }
-.notice { font-size: 4.52cqw; padding-bottom: 2.7cqw; border-bottom: .42cqw solid #fff; }
-.bill h1 { font-size: 33.6cqw; line-height: .94; padding: 1.5cqw 0 3.3cqw; border-bottom: .42cqw solid #fff; }
-.bill h1 span { display: block; white-space: nowrap; }
-/* The first line is set out to the measure of the second. */
-.bill h1 span:first-child { text-align: justify; text-align-last: justify; }
-/* Two lines from the announcer, in the middle of the room left for them. */
-.bill .voice { font-size: 5.2cqw; line-height: 1.28; margin: auto 0; white-space: nowrap; }
-.bill .name { font-size: 13.08cqw; color: var(--yellow); }
 
-/* Two strips of tape hold it up. */
-.tape { position: absolute; width: 21cqw; height: 6.6cqw; background: var(--tape); filter: drop-shadow(0 1px 1px rgba(14, 20, 64, .22));
-  clip-path: polygon(0 8%, 2% 0, 4% 9%, 6% 1%, 8% 8%, 92% 6%, 94% 0, 96% 9%, 98% 1%, 100% 10%, 100% 92%, 98% 100%, 96% 91%, 94% 99%, 92% 92%, 8% 94%, 6% 100%, 4% 91%, 2% 99%, 0 90%); }
-.tape.a { left: -6.5cqw; top: -1.6cqw; transform: rotate(-38deg); }
-.tape.b { right: -6.5cqw; top: -1.6cqw; transform: rotate(36deg); }
+/* The front page. Exactly the screen: the small print, then the badge half
+   way down the room left over, then the phone, its top in view and the
+   rest of it off the foot of the page. */
+body.home {
+  height: 100dvh; overflow: hidden; overflow: clip;
+  display: grid; grid-template-rows: auto minmax(0, 1fr) auto; justify-items: center;
+  padding-top: max(22px, env(safe-area-inset-top));
+  /* The phone, as wide as the room allows: never so tall it crowds the
+     badge, and narrow enough on a wide screen for the marks either side. */
+  --w: min(560px, 88vw, 56.5dvh);
+}
+@media (min-width: 700px) { body.home { --w: min(560px, 47vw, 56.5dvh); } }
+html:has(body.home) { overflow: auto; }
 
-/* The tile under the bill. */
-/* The room left over is shared out evenly, so the tile stands half way
-   between the foot of the bill and the small print. The few points here make
-   up for the padding inside the links under it. */
-.row { flex: none; height: var(--row); margin-top: 8px; display: grid; place-items: center; }
+.get { display: grid; place-items: center; }
+.badge { display: block; padding: 8px; -webkit-tap-highlight-color: transparent; }
+/* Apple's badge, as Apple draws it, with clear room round it. */
+.badge img { display: block; width: auto; height: 52px; }
+@media (min-width: 700px) and (min-height: 700px) { .badge img { height: 64px; } }
+@media (max-height: 620px) { .badge img { height: 44px; } }
 
-/* The app, out now: its own icon, Available now, and Apple's badge. It is
-   drawn on the paper, not pasted on it: the colour bars across its top, and
-   nothing round it or behind it. The whole of it is the way to the app. The
-   badge is as Apple draws it, not recoloured or turned, with a quarter of its
-   height clear all round. */
-.store {
-  --icon: 82px; --badge: 40px; --say: 30px; --gap: 12px; --bars: 10px;
-  display: flex; align-items: center; gap: 14px; height: 100%; padding: var(--bars) 21px 3px 15px;
-  color: var(--pink); text-decoration: none;
-  background: linear-gradient(90deg, #FFE600 0 16.67%, #00D5FF 0 33.33%, #00D84A 0 50%, #FF2FD0 0 66.67%, #FF2A2A 0 83.33%, var(--blue) 0) top / 100% var(--bars) no-repeat;
-  -webkit-tap-highlight-color: transparent;
-}
-/* The icon, cut to the corners a phone gives it and lifted off the paper on
-   its own shadow. Over it, a sheet of glass: an edge that catches the light
-   top left and bottom right, and a sheen across the top. */
-.store .app {
-  position: relative; flex: none; display: block; width: var(--icon); height: var(--icon); border-radius: 22.37%;
-  box-shadow: 0 1px 1px rgba(14, 20, 64, .24), 0 4px 8px rgba(14, 20, 64, .16), 0 10px 20px rgba(14, 20, 64, .2);
-}
-.store .app img { display: block; width: 100%; height: 100%; border-radius: inherit; }
-.store .app::before, .store .app::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; }
-/* The edge: a ring of light, bright where it faces the light and faint along
-   the sides. */
-.store .app::before {
-  padding: 1.5px;
-  background: linear-gradient(135deg, rgba(255, 255, 255, .95), rgba(255, 255, 255, .22) 32%, rgba(255, 255, 255, .12) 62%, rgba(255, 255, 255, .7));
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
-  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); mask-composite: exclude;
-}
-/* The sheen, and the glass thickening a little toward its foot. */
-.store .app::after {
-  background:
-    linear-gradient(165deg, rgba(255, 255, 255, .42), rgba(255, 255, 255, .1) 34%, rgba(255, 255, 255, 0) 50%),
-    radial-gradient(140% 70% at 50% 120%, rgba(255, 255, 255, .2), rgba(255, 255, 255, 0) 62%);
-  box-shadow: inset 0 1px 1px rgba(255, 255, 255, .5), inset 0 -3px 6px rgba(5, 9, 58, .18);
-}
-/* The badge stands in the middle under the words. */
-.store .pitch { display: flex; flex-direction: column; align-items: center; gap: var(--gap); }
-/* The words in the pink of the icon's bars, set off the paper by a shadow in
-   its green. */
-.store .now { font-size: var(--say); text-shadow: .07em .07em 0 var(--green); }
-.store .badge { display: block; width: auto; height: var(--badge); }
-/* The arrow, in a mark's red, standing just past the badge and pointing
-   back at the middle of it. It is part of the link, so a press on it goes
-   to the App Store too. It draws itself on once, a moment after the page
-   opens, and then every few seconds gives the badge a little poke. */
-.store .pitch { position: relative; }
-.store .nudge { --nudge: 84px; position: absolute; width: var(--nudge); height: auto; overflow: visible;
-                left: calc(50% + var(--badge) * 1.5 + 4px);
-                /* Its tip, 14 of its 60 up, level with the badge's middle. */
-                bottom: calc(var(--badge) * .5 - var(--nudge) / 6);
-                fill: none; stroke: var(--red); stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
-/* A gap twice the line's length, so nothing of the next dash's round end
-   shows at the tip before the line gets there, and the line hidden until
-   it starts to draw. */
-.store .nudge path { stroke-dasharray: 1 2; stroke-dashoffset: 0; }
-@media (prefers-reduced-motion: no-preference) {
-  .store .nudge .shaft { stroke-dashoffset: 1; opacity: 0; animation: draw .45s ease-out .5s forwards; }
-  .store .nudge .head { stroke-dashoffset: 1; opacity: 0; animation: draw .15s ease-out .95s forwards; }
-  .store .nudge { animation: poke 3.5s ease-in-out 1.6s infinite; }
-}
-@keyframes draw { from { opacity: 1; stroke-dashoffset: 1; } to { opacity: 1; stroke-dashoffset: 0; } }
-@keyframes poke {
-  0%, 70%, 100% { transform: translateX(0); }
-  78% { transform: translateX(-6px); }
-  86% { transform: translateX(0); }
-  92% { transform: translateX(-4px); }
-}
-/* On a phone it is drawn smaller, to stay inside the screen. */
-@media (max-width: 599px) { .store .nudge { --nudge: 62px; } }
-@media (max-width: 359px) { .store .nudge { --nudge: 44px; } }
-/* Down, the paper inside it takes a wash of the blue. */
-.store:active { background-color: rgba(27, 51, 214, .07); }
-@media (hover: hover) { .store:hover { background-color: rgba(27, 51, 214, .07); } }
-/* On the narrowest phones the words come down a size so it all fits. */
-@media (max-width: 359px) {
-  .store { --icon: 76px; --say: 25px; }
-}
-@media (min-width: 860px) and (min-height: 760px) {
-  .store { --icon: 100px; --badge: 48px; --say: 38px; --gap: 14px; --bars: 12px; gap: 18px; padding-right: 25px; padding-left: 17px; }
+/* The phone: how much of it is in view is its width over its height in
+   the picture, less what runs off the foot. */
+.stand { width: 100%; display: flex; justify-content: center; }
+.phone { position: relative; width: var(--w); height: calc(var(--w) * .98); }
+.phone .set {
+  position: absolute; left: 0; top: 0; width: 100%; height: auto; display: block;
+  /* It sits on the paper: a crisp line at its edge and a soft one under. */
+  filter: drop-shadow(0 1px 1.5px rgba(14, 20, 64, .1)) drop-shadow(0 6px 9px rgba(14, 20, 64, .07));
 }
 
-/* The foot: the small print, in one light line. */
-.links { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0; max-width: 100%; }
-.links a { background: none; border: 0; border-radius: 0; text-decoration: none; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 300; line-height: 1; padding: 8px 10px; color: var(--ink); white-space: nowrap; }
-.links a:hover, .links a:active { background: var(--blue); color: #fff; }
-/* Release notes, then a rule, then the three pages about the app. */
-.links .sep { flex: none; width: 1px; height: 14px; margin: 0 4px; background: rgba(14, 20, 64, .3); }
-/* All of it on the narrowest phones stands a little closer, on one line. */
-@media (max-width: 359px) { .links a { padding-left: 7px; padding-right: 7px; } }
-
-@media (min-width: 860px) {
-  body { padding-top: 28px; padding-bottom: 18px; }
-  .links a { font-size: 14px; }
+/* The marks, in the crayon of the app, each a little off straight: the
+   star out to the left, the tomato high on the right, the reply low. */
+.mark { position: absolute; display: block; height: auto; pointer-events: none; }
+.mark.star   { width: calc(var(--w) * .394); left: calc(var(--w) * -.484); top: calc(var(--w) * -.016); transform: rotate(-14deg); }
+.mark.tomato { width: calc(var(--w) * .364); left: calc(var(--w) * 1.13);  top: calc(var(--w) * -.163); transform: rotate(9deg); }
+.mark.reply  { width: calc(var(--w) * .325); left: calc(var(--w) * 1.15);  top: calc(var(--w) * .496);  transform: rotate(-6deg); }
+/* On a phone there is no room beside it, so two of them come in over its
+   edges, smaller: the star on the left, the tomato on the top corner. The
+   reply sits this one out. */
+@media (max-width: 699px) {
+  .mark.star   { width: calc(var(--w) * .27); left: calc(var(--w) * -.07); top: calc(var(--w) * .30); }
+  .mark.tomato { width: calc(var(--w) * .25); left: calc(var(--w) * .76);  top: calc(var(--w) * -.12); }
+  .mark.reply  { display: none; }
 }
+
+
+/* The launch posters: every bill up on the wall at once, three across,
+   each taped up by hand a little off straight. */
+html:has(body.posters) { overflow-x: hidden; overflow-x: clip; }
+body.posters { overflow-x: clip; max-width: 1200px; margin: 0 auto; padding: max(44px, env(safe-area-inset-top)) 48px 40px; }
+.head { position: relative; display: flex; align-items: baseline; padding-bottom: 12px; border-bottom: 2px solid var(--blue); }
+.head h1 { font: 400 72px/.9 "League Gothic", Impact, sans-serif; text-transform: uppercase; color: var(--blue); }
+/* The way back, in the margin left of the title as on the other pages. */
+.back { position: absolute; right: 100%; top: calc(50% - 6px); transform: translateY(-50%);
+        display: flex; align-items: center; justify-content: flex-end;
+        width: 40px; height: 44px; padding-right: 11px; color: var(--blue); -webkit-tap-highlight-color: transparent; }
+.back svg { width: 11px; height: 20px; overflow: visible; fill: none; stroke: currentColor; stroke-width: 2.8; stroke-linecap: square; }
+.back:active { background: var(--blue); color: #fff; }
+@media (hover: hover) { .back:hover { background: var(--blue); color: #fff; } }
+
+.wall { list-style: none; margin: 56px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 64px 52px; }
+.bill { position: relative; container-type: inline-size;
+        /* Drawn straight on a layer of its own and the layer tipped, so its
+           edge is smooth, and a clear pixel round it keeps the layer's own
+           edge off the bill's. */
+        will-change: transform; -webkit-backface-visibility: hidden; backface-visibility: hidden; outline: 1px solid transparent; }
+.bill .pick { display: block; width: 100%; padding: 0; border: 0; border-radius: 0; background: #ECE9DF; cursor: pointer;
+              -webkit-appearance: none; appearance: none; -webkit-tap-highlight-color: transparent;
+              box-shadow: 0 1px 2px rgba(14, 20, 64, .16), 0 10px 24px rgba(14, 20, 64, .14); }
+.bill .pick:focus-visible { outline-offset: 6px; }
+.bill img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; }
+
+/* Tape: a strip with torn ends, its length and lean set on each. */
+.tape { position: absolute; z-index: 1; height: 6.6cqw; background: var(--tape); pointer-events: none;
+        filter: drop-shadow(0 1px 1px rgba(14, 20, 64, .22));
+        clip-path: polygon(0 8%, 2% 0, 4% 9%, 6% 1%, 8% 8%, 92% 6%, 94% 0, 96% 9%, 98% 1%, 100% 10%, 100% 92%, 98% 100%, 96% 91%, 94% 99%, 92% 92%, 8% 94%, 6% 100%, 4% 91%, 2% 99%, 0 90%); }
+.tape.l { left: -6.4cqw; transform: rotate(var(--lean, -40deg)); }
+.tape.r { right: -6.4cqw; transform: rotate(var(--lean, 40deg)); }
+.tape.mid { left: 50%; transform: translateX(-50%) rotate(var(--lean, 0deg)); }
+
+/* Tapped, a bill offers itself to keep: it is washed in the paper, as the
+   app washes a page under something it offers, and on it is one key, the
+   loud one, that saves the picture. A tap anywhere else puts it away. */
+.bill .pick { position: relative; }
+.bill .pick::after { content: ""; position: absolute; inset: 0; background: rgba(251, 250, 245, .72); opacity: 0; pointer-events: none; }
+.bill.open .pick::after { opacity: 1; }
+.save { position: absolute; z-index: 2; left: 50%; top: 50%; transform: translate(-50%, -50%);
+        display: flex; align-items: center; gap: 10px; height: 52px; padding: 0 22px; margin: 0;
+        border: 0; border-radius: 0; background: var(--blue); color: #FFD92E; cursor: pointer;
+        font: 700 17px/1 var(--text); white-space: nowrap;
+        -webkit-appearance: none; appearance: none; -webkit-tap-highlight-color: transparent; }
+.save svg { width: 14px; height: 16px; fill: currentColor; flex: none; }
+/* Down, it inverts. */
+.save:active { background: #FFD92E; color: var(--blue); }
+
+.posters .links { margin-top: 72px; }
+
+@media (max-width: 860px) {
+  body.posters { padding: max(28px, env(safe-area-inset-top)) 20px 32px 40px; }
+  .head h1 { font-size: 56px; }
+  .wall { grid-template-columns: 1fr 1fr; gap: 40px 28px; margin-top: 40px; }
+}
+@media (max-width: 460px) {
+  body.posters { padding-left: 36px; }
+  .head h1 { font-size: 48px; }
+  .wall { grid-template-columns: 1fr; gap: 44px; }
+}
+
+/* Each bill as it was put up: its lean, and its tape. */
+.b1 { transform: rotate(-1.2deg); }
+.b1 .tape.l { width: 22cqw;   left: -6.6cqw; top: -1.1cqw; --lean: -42deg; }
+.b1 .tape.r { width: 21.9cqw; right: -6.6cqw; top: -.7cqw; --lean: 42deg; }
+.b2 { transform: rotate(1.3deg); }
+.b2 .tape.l { width: 19cqw;   left: -5.8cqw; top: -1.4cqw; --lean: -39deg; }
+.b2 .tape.r { width: 24cqw;   right: -7.2cqw; top: -1.8cqw; --lean: 41deg; }
+.b3 { transform: rotate(.9deg); }
+.b3 .tape.l { width: 17.2cqw; left: -5.2cqw; top: -.8cqw; --lean: -43deg; }
+.b3 .tape.r { width: 19.7cqw; right: -5.9cqw; top: -2.2cqw; --lean: 38deg; }
+.b4 { transform: rotate(-.5deg); }
+.b4 .tape.mid { width: 29.8cqw; left: calc(50% - 2cqw); top: -3.2cqw; }
+.b5 { transform: rotate(1.4deg); }
+.b5 .tape.l { width: 21.6cqw; left: -6.5cqw; top: -.8cqw; --lean: -35deg; }
+.b5 .tape.r { width: 16.1cqw; right: -4.8cqw; top: -1cqw; --lean: 34deg; }
+.b6 { transform: rotate(-1.5deg); }
+.b6 .tape.l { width: 18.3cqw; left: -5.5cqw; top: -2.2cqw; --lean: -34deg; }
+.b6 .tape.r { width: 22.4cqw; right: -6.7cqw; top: -2.4cqw; --lean: 38deg; }
+.b7 { transform: rotate(.6deg); }
+.b7 .tape.mid { width: 33cqw; left: calc(50% - 2.3cqw); top: -3.2cqw; --lean: -3deg; }
+.b7 .tape.r { width: 21.9cqw; right: -7cqw; top: auto; bottom: -.6cqw; --lean: -34deg; }
+.b8 { transform: rotate(-.8deg); }
+.b8 .tape.l { width: 24.7cqw; left: -7.4cqw; top: -.7cqw; --lean: -40deg; }
+.b8 .tape.r { width: 20.3cqw; right: -6.1cqw; top: -1.2cqw; --lean: 33deg; }
+.b9 { transform: rotate(1.1deg); }
+.b9 .tape.l { width: 24.7cqw; left: -7.4cqw; top: -2.1cqw; --lean: -36deg; }
+.b9 .tape.r { width: 23.1cqw; right: -6.9cqw; top: -2.1cqw; --lean: 35deg; }

@@ -10,16 +10,17 @@
 <meta name="referrer" content="no-referrer">
 <!-- An invitation. Where the app is installed the link never reaches this
      page: it opens the app (the domain's apple-app-site-association). Here,
-     it is somebody without it, so the page says the three things to do, in
-     order. Getting the app is last, because pressing it leaves the page: what
-     to do once it is installed has to be read before that. -->
+     it is somebody without it, so the page takes them through the two
+     things to do, one at a time. Getting the app is last, because tapping
+     it leaves the page: what to do once it is installed has to be read
+     before that. -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Infomercial">
 <meta property="og:title" content="You're invited to Infomercial">
 <meta property="og:description" content="Talk about what you're watching without spoiling it.">
 <!-- The card a link draws in Messages: the wordmark over the icon's bars, the
      app's crayon star, tomato and reply, and the icon in its corner. Its own
-     picture, so the home page keeps the bill. -->
+     picture, not the front page's. -->
 <meta property="og:image" content="https://infomercial.nyc/i/card.png?v=1">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -27,32 +28,32 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/i/invite.css?v=10">
-<script src="/i/invite.js?v=9" defer></script>
+<link rel="stylesheet" href="/i/invite.css?v=17">
+<script src="/i/invite.js?v=11" defer></script>
 </head>
 <body>
 <main>
-  <img class="icon" src="/apple-touch-icon.png" alt="" width="88" height="88">
+  <!-- The app's own icon under a sheet of glass, as the front page had it. -->
+  <span class="app"><img src="/icon.svg" width="1024" height="1024" alt=""></span>
   <h1>You're invited</h1>
-  <ol class="steps" id="steps">
-    <li>
-      <span class="n">1</span>
-      <div><button class="key loud" id="copy" type="button">Tap to copy your invite</button>
-        <p class="small" id="copied" hidden></p></div>
-    </li>
-    <li>
-      <span class="n">2</span>
-      <p class="say"><span>Once installed (step 3), press <b>Paste invite</b> in the app.</span></p>
-    </li>
-    <li>
-      <span class="n">3</span>
-      <div><a class="key plain" id="get" href="https://apps.apple.com/app/id6814215735">Get Infomercial</a></div>
-    </li>
-  </ol>
 
-  <a class="key loud get-only" id="getonly" href="https://apps.apple.com/app/id6814215735" hidden>Get Infomercial</a>
-  <p class="small" id="have" hidden>Already have it? <a id="open" href="infomercial://i">Open the app</a></p>
+  <!-- One step at a time. Copying it moves on to getting the app. -->
+  <div class="steps" id="steps">
+    <section class="step" id="one" aria-labelledby="one-say">
+      <p class="say" id="one-say">First, tap to copy your invite.</p>
+      <button class="key" id="copy" type="button">Copy invite</button>
+      <p class="small" id="copied" hidden></p>
+    </section>
+    <section class="step" id="two" aria-labelledby="two-say" hidden>
+      <p class="say" id="two-say">Now download the app.<br>During setup, tap <b>Paste invite</b>.</p>
+      <a class="key" id="get" href="https://apps.apple.com/app/id6814215735">Get Infomercial</a>
+    </section>
+  </div>
+
+  <a class="key get-only" id="getonly" href="https://apps.apple.com/app/id6814215735" hidden>Get Infomercial</a>
 </main>
-<footer><a href="/support/">Support</a><a href="/privacy/">Privacy</a></footer>
+
+<!-- For somebody who has the app already: at the foot, out of the way. -->
+<p class="small" id="have" hidden>Already have it?<br><a id="open" href="infomercial://i">Open Infomercial</a></p>
 </body>
 </html>

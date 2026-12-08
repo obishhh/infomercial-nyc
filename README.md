@@ -2,9 +2,28 @@
 
 The website for Infomercial, a TV rating and review app for iPhone.
 
-Plain files and nothing to build: `index.html`, `site.css`, `posters.js`, the
-posters, the icon, the App Store badge and three fonts. The page loads nothing
-from anywhere else and keeps nothing about who visits it.
+Plain files and nothing to build: `index.html`, `site.css`, the phone, three
+of the app's crayon marks, the posters, the icon, the App Store badge and the
+app's own fonts. The site loads nothing from anywhere else, sends nothing
+anywhere and keeps nothing about who visits it.
+
+The front page is one screen that never scrolls: the small print at the top
+(Release notes and Launch posters, then Support, Privacy and Terms), Apple's
+badge, and On Air on an iPhone coming up from the foot of the page, with a
+crayon star, a tomato and a reply around it. The name is said once, by the
+app across its bars. `on-air.webp` is Apple's own iPhone 17 Pro bezel, from
+Apple's design resources, with On Air on its screen, drawn in the Figma file
+on the page Website · Landing. The marks in `marks/` are the app's
+(`Design/Marks` in the app's repository).
+
+`launch-posters/` is every launch poster on one wall, each taped up a little
+off straight. Tapped, a poster offers a Download key, which saves it as a PNG
+made in the browser from the picture on the page (`launch-posters/keep.js`).
+
+What a link shows when it is shared is `preview.png`, the front page drawn to
+the card's shape, for every page but the launch posters, which have their own
+(`launch-posters/preview.png`) and the invitation, which has its own card.
+The ?v= on each goes up whenever the picture changes.
 
 The icon comes twice. `icon.svg` is the app's own, with its name across the
 bars, and stands in the App Store tile. `favicon.svg` is the bars alone, for a
@@ -31,18 +50,16 @@ its notes are the App Store's What's New. Only what has been merged goes on it,
 a line each in plain words: nothing still being worked on, and nothing about
 how it was built. Support, Terms and Privacy link to it in their small print.
 
-At the top of the release notes is a box for asking for something. It is the
-one thing here that sends anything anywhere: what is typed into it goes, by
-`release-notes/request.js`, to a Supabase project of the website's own, which
-is not the app's. The key in `request.js` is that project's publishable one,
-meant to be public: all it can do is call the one function that takes a
-request, and the table behind it grants nothing, so nobody can read what was
-sent. Requests are read on that project's dashboard. The table and the
-function, and a check of what they promise, are in the app's repository
-under `Tools/site`. `feature-request/` only sends a reader on to the release
-notes, where the box went.
+There is no box for asking for something any more. Ideas go to
+desk@infomercial.nyc, as Support says, and `feature-request/` sends a reader
+on to Support. The website's own Supabase project and its table are still
+there, under `Tools/site` in the app's repository, with nothing sending to
+them.
 
 © 2026 Owen Bishop. All rights reserved. The fonts in `fonts/` are not ours:
-League Gothic, VT323 and Libre Caslon Text are under the SIL Open Font License,
-and each licence is beside its font. Nor is `app-store.svg`: the Download on
-the App Store badge is Apple's, used as Apple's marketing guidelines allow.
+Hanken Grotesk, League Gothic and VT323 are under the SIL Open Font License,
+and each licence is beside its font. They are the app's three faces: League
+Gothic for headings, VT323 only on the set's own surfaces, and Hanken Grotesk
+for everything people read. Nor is `app-store.svg`: the Download on the App
+Store badge is Apple's, and so is the iPhone in `on-air.webp`, both used as
+Apple's marketing guidelines allow.
