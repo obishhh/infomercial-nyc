@@ -1,7 +1,8 @@
 // An invitation's page. The code is in the address (?c=), eight of the
-// app's letters. Step 1 copies the whole link, so setup's Paste invite has
-// it; step 2 goes to the App Store, copying it again on the way in case 1
-// was skipped. Somebody who has the app already opens it with the code.
+// app's letters. One step at a time: the first copies the whole link, so
+// setup's Paste invite has it, and moves on to the second, which goes to the
+// App Store, copying it again on the way in case the first was skipped.
+// Somebody who has the app already opens it with the code.
 (function () {
   var code = (new URLSearchParams(location.search).get('c') || '').toLowerCase();
   var $ = function (id) { return document.getElementById(id); };
@@ -15,25 +16,51 @@
   $('open').href = 'infomercial://i?c=' + code;
   $('have').hidden = false;
 
+  var one = $('one'), two = $('two'), button = $('copy'), get = $('get');
+  var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
   function copy() {
     if (!navigator.clipboard || !navigator.clipboard.writeText) return Promise.reject();
     return navigator.clipboard.writeText(link);
   }
-  var get = $('get');
-  var button = $('copy');
+
+  // The first step goes off to the left and the second comes in, or, with
+  // motion turned down, is simply there.
+  function next() {
+    if (!two.hidden) return;
+    two.hidden = false;
+    if (still) { one.hidden = true; get.focus({ preventScroll: true }); return; }
+    one.classList.add('goes');
+    two.classList.add('comes');
+    one.addEventListener('animationend', function () {
+      one.hidden = true;
+      one.classList.remove('goes');
+    }, { once: true });
+    two.addEventListener('animationend', function () {
+      two.classList.remove('comes');
+      get.focus({ preventScroll: true });
+    }, { once: true });
+  }
+
   button.addEventListener('click', function () {
+    if (button.dataset.done) { next(); return; }
     copy().then(function () {
-      // Step 1 is done and steps back; step 2 is the one to press now.
+      // Said on the key for a moment, then on to the next step.
       button.textContent = 'Copied';
       button.classList.remove('loud');
       button.classList.add('plain');
-      get.classList.remove('plain');
-      get.classList.add('loud');
+      button.dataset.done = '1';
+      setTimeout(next, 450);
     }, function () {
-      $('copied').textContent = 'Couldn’t copy it here. Go back to your message, press and hold the link, and choose Copy.';
+      // The browser would not let it be copied: say how, and let the key
+      // move on once they have.
+      $('copied').textContent = 'Couldn’t copy it here. Go back to your message, long press the link and choose Copy.';
       $('copied').hidden = false;
+      button.textContent = 'Next';
+      button.dataset.done = '1';
     });
   });
+
   get.addEventListener('click', function (event) {
     if (!navigator.clipboard || !navigator.clipboard.writeText) return;
     event.preventDefault();

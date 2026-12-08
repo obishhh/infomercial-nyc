@@ -116,16 +116,20 @@ body.posters { overflow-x: clip; max-width: 1200px; margin: 0 auto; padding: max
 .tape.r { right: -6.4cqw; transform: rotate(var(--lean, 40deg)); }
 .tape.mid { left: 50%; transform: translateX(-50%) rotate(var(--lean, 0deg)); }
 
-/* Tapped, a bill offers itself to keep: one key on it, in the blue, that
-   saves the picture. A tap anywhere else puts the key away. */
+/* Tapped, a bill offers itself to keep: it is washed in the paper, as the
+   app washes a page under something it offers, and on it is one key, the
+   loud one, that saves the picture. A tap anywhere else puts it away. */
+.bill .pick { position: relative; }
+.bill .pick::after { content: ""; position: absolute; inset: 0; background: rgba(251, 250, 245, .72); opacity: 0; pointer-events: none; }
+.bill.open .pick::after { opacity: 1; }
 .save { position: absolute; z-index: 2; left: 50%; top: 50%; transform: translate(-50%, -50%);
-        display: flex; align-items: center; gap: 10px; height: 48px; padding: 0 20px; margin: 0;
-        border: 0; border-radius: 0; background: var(--blue); color: #fff; cursor: pointer;
+        display: flex; align-items: center; gap: 10px; height: 52px; padding: 0 22px; margin: 0;
+        border: 0; border-radius: 0; background: var(--blue); color: #FFD92E; cursor: pointer;
         font: 700 17px/1 var(--text); white-space: nowrap;
         -webkit-appearance: none; appearance: none; -webkit-tap-highlight-color: transparent; }
 .save svg { width: 14px; height: 16px; fill: currentColor; flex: none; }
-.save:active { background: #fff; color: var(--blue); }
-@media (hover: hover) { .save:hover { background: #fff; color: var(--blue); } }
+/* Down, it inverts. */
+.save:active { background: #FFD92E; color: var(--blue); }
 
 .posters .links { margin-top: 72px; }
 
@@ -133,7 +137,6 @@ body.posters { overflow-x: clip; max-width: 1200px; margin: 0 auto; padding: max
   body.posters { padding: max(28px, env(safe-area-inset-top)) 20px 32px 40px; }
   .head h1 { font-size: 56px; }
   .wall { grid-template-columns: 1fr 1fr; gap: 40px 28px; margin-top: 40px; }
-  .save { height: 44px; padding: 0 16px; font-size: 15px; }
 }
 @media (max-width: 460px) {
   body.posters { padding-left: 36px; }

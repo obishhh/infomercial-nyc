@@ -1,5 +1,5 @@
-// The launch posters: tap one and a key comes up on it that saves it as a
-// PNG. Only one is offered at a time, and a tap anywhere else, or Escape,
+// The launch posters: tap one and it is washed in the paper, with a key on
+// it that saves it as a PNG. Only one is offered at a time, and a tap anywhere else, or Escape,
 // puts the key away.
 (function () {
   var wall = document.querySelector('.wall');
@@ -14,6 +14,7 @@
 
   function offer(bill) {
     on = bill;
+    bill.classList.add('open');
     bill.appendChild(key);
     label.textContent = 'Download';
     var pick = bill.querySelector('.pick');
@@ -22,6 +23,7 @@
   }
   function putAway() {
     if (!on) return;
+    on.classList.remove('open');
     on.querySelector('.pick').setAttribute('aria-expanded', 'false');
     if (key.parentNode) key.parentNode.removeChild(key);
     on = null;
