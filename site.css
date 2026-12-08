@@ -189,13 +189,15 @@ body.notes { max-width: 660px; margin: 0 auto; padding: max(44px, env(safe-area-
 .build h2 { display: flex; align-items: baseline; gap: 12px; margin: 0;
             font: 400 40px/1 "League Gothic", Impact, sans-serif; color: var(--blue); }
 .build .when { font: 400 15px/1 var(--text); color: var(--soft); }
-/* The caret: down while folded, up while open. */
-.build h2::after { content: ""; flex: none; align-self: center; width: 8px; height: 8px; margin: -4px 0 0 2px;
-                   border: solid var(--blue); border-width: 0 2.2px 2.2px 0; transform: rotate(45deg); }
-.build[open] h2::after { margin-top: 4px; transform: rotate(-135deg); }
+/* The caret, after the date and centred on its lowercase: down while
+   folded, up while open. */
+.build .when::after { content: ""; display: inline-block; width: 7px; height: 7px; margin-left: 12px;
+                      border: solid var(--blue); border-width: 0 2.2px 2.2px 0;
+                      transform: translateY(-3.3px) rotate(45deg); }
+.build[open] .when::after { transform: translateY(1.7px) rotate(-135deg); }
 .build summary:active { background: var(--blue); }
 .build summary:active h2, .build summary:active .when { color: #fff; }
-.build summary:active h2::after { border-color: #fff; }
+.build summary:active .when::after { border-color: #fff; }
 
 .items { margin: 2px 0 28px; padding-left: 18px; border-left: 2px solid var(--blue); }
 .items > p { margin: 0; }
