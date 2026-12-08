@@ -30,7 +30,7 @@ p, h1, figure { margin: 0; }
 .links p { display: flex; align-items: center; flex-wrap: wrap; justify-content: center; }
 .links a { color: var(--blue); text-decoration: none; line-height: 1; white-space: nowrap; -webkit-tap-highlight-color: transparent; }
 .links .pages a { padding: 8px 12px; font-size: 15px; font-weight: 700; }
-.links .fine a { padding: 6px 9px; font-size: 13px; font-weight: 500; color: rgba(27, 51, 214, .7); }
+.links .fine a { padding: 6px 9px; font-size: 13px; font-weight: 500; }
 .links .bar { flex: none; width: 1.5px; height: 16px; background: var(--blue); }
 .links a:active { background: var(--blue); color: #fff; }
 @media (hover: hover) { .links a:hover { background: var(--blue); color: #fff; } }
@@ -51,18 +51,19 @@ body.home {
 html:has(body.home) { overflow: auto; }
 
 .get { display: grid; place-items: center; }
-.badge { display: block; padding: 8px; -webkit-tap-highlight-color: transparent; }
+.badge { display: grid; padding: 8px; -webkit-tap-highlight-color: transparent; }
 /* Apple's badge, as Apple draws it, with clear room round it. */
-.badge img { display: block; width: auto; height: 52px; }
+.badge img { display: block; grid-area: 1 / 1; width: auto; height: 52px; }
 /* Under a pointer, focused or held down, it is Apple's black badge in
-   place of the white: no movement, no glow. */
-.badge .on { display: none; }
+   place of the white: no movement, no glow. The black one is always
+   there, under the white, and comes to the top: on an iPhone a tap that
+   shows something hidden is taken as a hover and not followed, so
+   nothing here is ever hidden or shown. */
+.badge .off { z-index: 1; }
 .badge:focus-visible { outline: none; }
-.badge:focus-visible .off, .badge:active .off { display: none; }
-.badge:focus-visible .on, .badge:active .on { display: block; }
+.badge:focus-visible .on, .badge:active .on { z-index: 2; }
 @media (hover: hover) {
-  .badge:hover .off { display: none; }
-  .badge:hover .on { display: block; }
+  .badge:hover .on { z-index: 2; }
 }
 @media (min-width: 700px) and (min-height: 700px) { .badge img { height: 64px; } }
 @media (max-height: 620px) { .badge img { height: 44px; } }
