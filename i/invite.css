@@ -1,5 +1,5 @@
 /* An invitation: the icon, what it is, and one step at a time, each a line
-   and one loud key, in the app's own faces and colours, on the paper. */
+   and its key, in the app's own faces and colours, on the paper. */
 
 @font-face { font-family: "Hanken Grotesk"; font-weight: 400; src: url("/fonts/HankenGrotesk-Regular.ttf") format("truetype"); font-display: swap; }
 @font-face { font-family: "Hanken Grotesk"; font-weight: 500; src: url("/fonts/HankenGrotesk-Medium.ttf") format("truetype"); font-display: swap; }
@@ -16,7 +16,7 @@ body {
   font-family: "Hanken Grotesk", "Helvetica Neue", Helvetica, Arial, sans-serif; color: var(--ink);
   -webkit-font-smoothing: antialiased;
 }
-main { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; max-width: 420px; width: 100%; margin: 0 auto; }
+main { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px; max-width: 420px; width: 100%; margin: 0 auto; }
 
 /* The icon, cut to the corners a phone gives it and lifted off the paper on
    its own shadow. Over it, a sheet of glass: an edge that catches the light
@@ -47,19 +47,22 @@ main { display: flex; flex-direction: column; align-items: flex-start; gap: 16px
 h1 { margin: 0; font: 400 64px/0.9 "League Gothic", Impact, sans-serif; text-transform: uppercase; color: var(--blue); }
 
 
-/* The keys: one height, square, as wide as their word and the app's room
-   either side of it, standing at the start of the line. The one to tap now is loud, the blue plate with the yellow bold;
-   one that has done its job is the outline. */
+/* The keys: said in words rather than drawn as blocks, a bold blue word
+   and a caret on a rule, the way the app says a way somewhere. Down, the
+   key inverts. */
 .key {
-  display: inline-flex; align-self: flex-start; align-items: center; justify-content: center; width: auto; min-width: 180px; height: 52px; padding: 0 28px;
-  border: 2px solid var(--blue); border-radius: 0; text-decoration: none; cursor: pointer;
-  font: 700 17px/1 "Hanken Grotesk", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  display: inline-flex; align-self: center; align-items: center; justify-content: center; height: 48px; padding: 0 20px;
+  border: 0; border-radius: 0; background: none; color: var(--blue); box-shadow: inset 0 -2px 0 var(--blue);
+  text-decoration: none; cursor: pointer; white-space: nowrap;
+  font: 700 19px/1 "Hanken Grotesk", "Helvetica Neue", Helvetica, Arial, sans-serif;
   -webkit-appearance: none; appearance: none; -webkit-tap-highlight-color: transparent;
 }
-.key.loud { background: var(--blue); color: var(--yellow); }
-.key.plain { background: var(--paper); color: var(--blue); }
+.key::after { content: "\00a0\203A"; }
 .key:active { background: var(--blue); color: #fff; }
-.key.loud:active { background: var(--yellow); color: var(--blue); }
+@media (hover: hover) { .key:hover { background: var(--blue); color: #fff; } }
+/* Copied, it has done its job: the word stays, the caret goes. */
+.key.done::after { content: none; }
+button:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
 
 .small { margin: 0; max-width: 34em; font-size: 14px; line-height: 1.4; color: var(--soft); }
 .small b { color: var(--blue); }
@@ -67,13 +70,12 @@ h1 { margin: 0; font: 400 64px/0.9 "League Gothic", Impact, sans-serif; text-tra
 
 a:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
 
-/* The steps: one up at a time, in the one place. Each is where it is (1 of
-   2), a line saying what to do, at a key's size, and its key. */
-.steps { position: relative; width: 100%; max-width: 360px; margin-top: 8px; display: grid; }
+/* The steps: one up at a time, in the one place. Each is a line saying
+   what to do, at a key's size, and its key. */
+.steps { position: relative; width: 100%; max-width: 360px; margin: 8px auto 0; display: grid; justify-items: center; }
 .steps[hidden] { display: none; }
-.step { grid-area: 1 / 1; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+.step { grid-area: 1 / 1; display: flex; flex-direction: column; align-items: center; gap: 14px; }
 .step[hidden] { display: none; }
-.count { margin: 0; font-size: 15px; font-weight: 700; color: var(--blue); }
 /* Two lines kept for what each says, so the page holds still as one
    step gives way to the next. */
 .say { margin: 0 0 4px; min-height: 2.7em; font-size: 17px; line-height: 1.35; color: var(--ink); }

@@ -47,8 +47,7 @@
     copy().then(function () {
       // Said on the key for a moment, then on to the next step.
       button.textContent = 'Copied';
-      button.classList.remove('loud');
-      button.classList.add('plain');
+      button.classList.add('done');
       button.dataset.done = '1';
       setTimeout(next, 450);
     }, function () {
