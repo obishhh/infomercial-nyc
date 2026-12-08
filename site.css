@@ -54,6 +54,29 @@ html:has(body.home) { overflow: auto; }
 .badge { display: block; padding: 8px; -webkit-tap-highlight-color: transparent; }
 /* Apple's badge, as Apple draws it, with clear room round it. */
 .badge img { display: block; width: auto; height: 52px; }
+/* Under a pointer it grows a touch and glows in the blue, as much on
+   every side, the glow breathing while the pointer stays; down, it
+   settles. The badge itself is Apple's, untouched: the glow is its own
+   shape's, round corners and all. */
+.badge { transition: transform .22s cubic-bezier(.2, .8, .2, 1); }
+.badge img { transition: filter .22s ease-out; }
+.badge:focus-visible { outline: none; transform: scale(1.04); }
+.badge:focus-visible img { filter: drop-shadow(0 0 4px rgba(27, 51, 214, .55)) drop-shadow(0 0 14px rgba(27, 51, 214, .45));
+                           animation: badge-glow 1.6s ease-in-out .22s infinite alternate; }
+@media (hover: hover) {
+  .badge:hover { transform: scale(1.04); }
+  .badge:hover img { filter: drop-shadow(0 0 4px rgba(27, 51, 214, .55)) drop-shadow(0 0 14px rgba(27, 51, 214, .45));
+                     animation: badge-glow 1.6s ease-in-out .22s infinite alternate; }
+}
+@keyframes badge-glow {
+  to { filter: drop-shadow(0 0 6px rgba(27, 51, 214, .65)) drop-shadow(0 0 24px rgba(27, 51, 214, .55)); }
+}
+.badge:active { transform: scale(1.01); transition-duration: .08s; }
+.badge:active img { filter: drop-shadow(0 0 2px rgba(27, 51, 214, .5)) drop-shadow(0 0 6px rgba(27, 51, 214, .35)); animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  .badge, .badge:hover, .badge:focus-visible, .badge:active { transform: none; }
+  .badge:hover img, .badge:focus-visible img { animation: none; }
+}
 @media (min-width: 700px) and (min-height: 700px) { .badge img { height: 64px; } }
 @media (max-height: 620px) { .badge img { height: 44px; } }
 
