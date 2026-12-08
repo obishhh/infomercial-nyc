@@ -91,5 +91,6 @@ a.get-only { margin-top: 8px; }
 a.get-only[hidden] { display: none; }
 /* For somebody who has it already: a quiet line, well clear of the key. */
 #have { margin-top: 28px; }
+#have { line-height: 1.6; }
 #have a { color: var(--blue); font-weight: 700; text-decoration: none; }
 #have[hidden] { display: none; }
