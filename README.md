@@ -11,7 +11,19 @@ The front page is one screen that never scrolls: the small print at the top
 (Release notes and Launch posters, then Support, Privacy and Terms), Apple's
 badge, and On Air on an iPhone coming up from the foot of the page, with a
 crayon star, a tomato and a reply around it. The name is said once, by the
-app across its bars. `on-air.webp` is Apple's own iPhone 17 Pro bezel, from
+app across its bars.
+
+On an iPhone or iPad the front page opens the App Store by itself: Apple's
+black badge comes over the white from the left, and after about a second
+the App Store opens (`home.js`, the page's one script). It stays put for
+somebody who came from another page of the site (those pages send their
+address to the site alone, `same-origin`), for an address with `?stay` in
+it, for Back, Forward and a reload, for a tab that has been sent once, and
+for a page opened behind another tab. A touch anywhere but the badge in that
+second stops it. Nothing is kept: the only mark is on the tab's own history.
+On a computer, on Android, or with scripts off, the page is as it was.
+
+`on-air.webp` is Apple's own iPhone 17 Pro bezel, from
 Apple's design resources, with On Air on its screen, drawn in the Figma file
 on the page Website · Landing. The marks in `marks/` are the app's
 (`Design/Marks` in the app's repository).

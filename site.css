@@ -65,6 +65,12 @@ html:has(body.home) { overflow: auto; }
 @media (hover: hover) {
   .badge:hover .on, .badge:active .on { z-index: 2; }
 }
+/* On an iPhone, opening the App Store by itself (home.js): the black badge
+   comes over the white from the left, in the second before it goes. Only
+   cut, never stretched. With motion turned down it is simply black. */
+.badge.opening .on { z-index: 2; animation: fills 1s linear both; }
+@keyframes fills { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@media (prefers-reduced-motion: reduce) { .badge.opening .on { animation: none; } }
 @media (min-width: 700px) and (min-height: 700px) { .badge img { height: 64px; } }
 @media (max-height: 620px) { .badge img { height: 44px; } }
 
