@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#FBFAF5">
 <!-- On an iPhone, Safari offers the app itself across the top of the page. -->
 <meta name="apple-itunes-app" content="app-id=6814215735">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <!-- The icon in a browser tab: the bars alone, since the name across them
      would only blur that small. -->
@@ -33,7 +33,11 @@
 <meta name="twitter:card" content="summary_large_image">
 <!-- The ?v= on the sheet goes up whenever it changes, so a browser never
      pairs this page with a copy it kept from before. -->
-<link rel="stylesheet" href="site.css?v=38">
+<link rel="stylesheet" href="site.css?v=39">
+<!-- On an iPhone or iPad, the App Store opens by itself after a second,
+     while the badge fills. Not for anybody who came from the site's own
+     pages, or with ?stay in the address. -->
+<script src="home.js?v=1" defer></script>
 </head>
 <body class="home">
 
